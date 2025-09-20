@@ -1,0 +1,15 @@
+This Agreement (the "Agreement") is made and entered into as of this 1st day of January, 2024 (the "Effective Date") by and between Party A (hereinafter referred to as the "Licensor") and Party B (hereinafter referred to as the "Licensee").
+
+WHEREAS, the Licensor is the owner of certain intellectual property rights; and
+
+WHEREAS, the Licensee desires to obtain a license to use such intellectual property;
+
+NOW, THEREFORE, in consideration of the mutual covenants contained herein and for other good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, the parties hereto agree as follows:
+
+1. GRANT OF LICENSE. The Licensor hereby grants to the Licensee a non-exclusive, non-transferable license to use the intellectual property pursuant to the terms and conditions set forth herein.
+
+2. TERM. This Agreement shall commence on the Effective Date and shall continue in full force and effect for a period of two (2) years unless earlier terminated pursuant to the provisions hereof.
+
+3. TERMINATION. Notwithstanding anything to the contrary contained herein, either party may terminate this Agreement upon thirty (30) days written notice to the other party in the event of a material breach of any provision of this Agreement by the other party.
+
+IN WITNESS WHEREOF, the parties hereto have executed this Agreement as of the date first above written.

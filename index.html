@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocX Legal AI - Simplify Legal Documents with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo::before {
+            content: "✓";
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b9d;
+            transform: translateY(-2px);
+        }
+
+        .search-bar {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            outline: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffffff, #ff6b9d, #667eea);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-illustration {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            width: 200px;
+            height: 150px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-illustration::before {
+            content: "📄🤖";
+            font-size: 3rem;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            padding: 80px 20px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .upload-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .upload-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: #ff6b9d;
+            background: rgba(255, 107, 157, 0.1);
+        }
+
+        .upload-zone h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .upload-zone p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b9d, #667eea);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b9d, #667eea);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Language Support */
+        .languages {
+            padding: 80px 20px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .languages h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 50px;
+        }
+
+        .language-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .language-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-card .flag {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Chat Assistant Preview */
+        .chat-preview {
+            padding: 80px 20px;
+        }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .chat-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .chat-messages {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .message.user {
+            background: linear-gradient(45deg, #ff6b9d, #667eea);
+            margin-left: 20%;
+        }
+
+        .message.ai {
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 20%;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 15px 20px;
+            color: white;
+            outline: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: #ff6b9d;
+        }
+
+        .disclaimer {
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 40px 0;
+            border-left: 4px solid #ff6b9d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .search-bar {
+                width: 200px;
+            }
+
+            .upload-card,
+            .chat-container {
+                padding: 30px 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .language-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #ff6b9d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Document selection dropdown */
+        .document-selector {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .document-selector select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 10px 20px;
+            color: white;
+            outline: none;
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .document-selector select option {
+            background: #764ba2;
+            color: white;
+        }
+        
+        .no-document-message {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            position: relative;
+            color: #333;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .modal-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .modal-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .modal-logo h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .modal-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .modal-form-container {
+            padding: 40px 30px;
+        }
+
+        .modal-form-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            padding: 4px;
+        }
+
+        .modal-tab-button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #6c757d;
+        }
+
+        .modal-tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-form {
+            display: none;
+        }
+
+        .modal-form.active {
+            display: block;
+        }
+
+        .modal-form-group {
+            margin-bottom: 20px;
+        }
+
+        .modal-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .modal-form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .modal-form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-forgot-password {
+            text-align: right;
+            margin-bottom: 25px;
+        }
+
+        .modal-forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .modal-forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .modal-submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .modal-divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            color: #6c757d;
+        }
+
+        .modal-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .modal-divider span {
+            background: white;
+            padding: 0 20px;
+        }
+
+        .modal-social-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            background: white;
+            cursor: button;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .modal-social-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .modal-terms {
+            font-size: 12px;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-terms a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .modal-success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .modal-success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                margin: 10px;
+            }
+            
+            .modal-header {
+                padding: 30px 20px;
+            }
+            
+            .modal-form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">DocX Legal AI</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search legal terms...">
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+                <a href="#" class="btn-primary" style="padding: 10px 25px;" id="loginButton">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>DOCX<br>LEGAL AI</h1>
+        </div>
+        <div class="hero-illustration">
+            <div>Legal docs made simple</div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload">
+        <div class="section-container">
+            <div class="upload-card">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Simplify Your Legal Documents</h2>
+                <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 40px;">
+                    Upload PDFs, DOCX, or images of legal documents and get AI-powered simplification in multiple languages
+                </p>
+                
+                <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                    <h3>📄 Drop files here or click to upload</h3>
+                    <p>Supports: PDF, DOCX, JPG, PNG, TXT files up to 10MB</p>
+                    <button class="btn-primary">Choose Files</button>
+                </div>
+                
+                <input type="file" id="fileInput" style="display: none;" multiple accept=".pdf,.docx,.jpg,.jpeg,.png,.txt">
+                
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Processing your document with AI...</p>
+                </div>
+                
+                <div id="uploadResult" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <h2 style="text-align: center; font-size: 3rem; margin-bottom: 60px;">Powerful AI Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Document Analysis</h3>
+                    <p>Advanced machine learning algorithms analyze complex legal language and convert it into plain English that anyone can understand.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Multi-language Support</h3>
+                    <p>Get simplified documents in English, Hindi, or Marathi. Perfect for Indian legal system and regional language speakers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Interactive Q&A</h3>
+                    <p>Ask specific questions about clauses, terms, or sections. Our AI assistant provides instant, contextual answers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Side-by-Side Comparison</h3>
+                    <p>View original legal text alongside simplified version. Click on any clause to see detailed explanations.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy Protected</h3>
+                    <p>Your documents are processed securely and deleted after analysis. We never store your sensitive legal information.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Export & Share</h3>
+                    <p>Download simplified summaries as PDFs or share insights via email. Perfect for team collaboration and decision-making.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Support -->
+    <section class="languages">
+        <div class="section-container">
+            <h2>Multilingual Legal Support</h2>
+            <div class="language-cards">
+                <div class="language-card">
+                    <div class="flag">🇬🇧</div>
+                    <h3>English</h3>
+                    <p>Professional legal simplification</p>
+                </div>
+                <div class="language-card">
+                    <div class="flag">🇮🇳</div>
+                    <h3>हिंदी</h3>
+                    <p>कानूनी दस्तावेज़ सरलीकरण</p>
+                </div>
+                <div class="language-card">
+                    <div class="flag">🇮🇳</div>
+                    <h3>मराठी</h3>
+                    <p>कायदेशीर कागदपत्र सुलभीकरण</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Assistant Preview -->
+    <section class="chat-preview">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Ask Your Legal Assistant</h2>
+                <p>Get instant answers about your documents</p>
+            </div>
+            
+            <div class="document-selector" id="documentSelector" style="display: none;">
+                <select id="documentDropdown">
+                    <option value="">Select a document to ask about</option>
+                </select>
+            </div>
+            
+            <div class="no-document-message" id="noDocumentMessage">
+                <p>Upload a document above to start asking questions about it</p>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <p><strong>AI Assistant:</strong> Hello! I can help answer questions about your legal documents. Upload a document to get started.</p>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" placeholder="Ask about your document..." id="chatInput">
+                <button class="btn-primary" onclick="sendMessage()">Ask AI</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div style="margin-bottom: 40px;">
+                <h2>CONNECT TO WHAT COUNTS</h2>
+                <p style="margin: 20px 0;">Making legal documents accessible to everyone</p>
+                <button class="btn-primary">Get Started Today</button>
+            </div>
+            
+            <div class="disclaimer">
+                <h3>⚖️ Important Legal Disclaimer</h3>
+                <p><strong>This tool is for informational purposes only and does not constitute legal advice.</strong> The AI-generated simplifications are meant to help you understand legal documents better, but you should always consult with a qualified legal professional for actual legal advice and before making any legal decisions.</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#disclaimer">Legal Disclaimer</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#faq" id="faq">FAQ</a>
+                <a href="#about" id="about">About Us</a>
+            </div>
+            
+            <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>&copy; 2025 DocX Legal AI. All rights reserved. | Email: support@docxlegalai.com | Phone: +91 98765 43210</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <div class="modal-logo-icon">✓</div>
+                    <h1>DocX Legal AI</h1>
+                </div>
+                <div class="modal-subtitle">Simplify Your Legal Documents</div>
+            </div>
+            
+            <div class="modal-form-container">
+                <div class="modal-form-tabs">
+                    <button class="modal-tab-button active" onclick="showModalForm('login')">Login</button>
+                    <button class="modal-tab-button" onclick="showModalForm('register')">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form class="modal-form active" id="modalLoginForm">
+                    <div class="modal-form-group">
+                        <label for="modalLoginEmail">Email Address</label>
+                        <input type="email" id="modalLoginEmail" required>
+                    </div>
+                    
+                    <div class="modal-form-group">
+                        <label for="modalLoginPassword">Password</label>
+                        <input type="password" id="modalLoginPassword" required>
+                    </div>
+                    
+                    <div class="modal-forgot-password">
+                        <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="modal-submit-btn">Sign In</button>
+                    
+                    <div class="modal-divider">
+                        <span>or continue with</span>
+                    </div>
+                    
+                    <div class="modal-social-buttons">
+                        <button type="button" class="modal-social-btn" onclick="socialLogin('google')">
+                            <span>🔍</span> Google
+                        </button>
+                        <button type="button" class="modal-social-btn" onclick="socialLogin('microsoft')">
+                            <span>🏢</span> Microsoft
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Registration Form -->
+                <form class="modal-form" id="modalRegisterForm">
+                    <div class="modal-form-group">
+                        <label for="modalRegisterName">Full Name</label>
+                        <input type="text" id="modalRegisterName" required>
+                    </div>
+                    
+                    <div class="modal-form-group">
+                        <label for="modalRegisterEmail">Email Address</label>
+                        <input type="email" id="modalRegisterEmail" required>
+                    </div>
+                    
+                    <div class="modal-form-group">
+                        <label for="modalRegisterPassword">Password</label>
+                        <input type="password" id="modalRegisterPassword" required>
+                    </div>
+                    
+                    <div class="modal-form-group">
+                        <label for="modalConfirmPassword">Confirm Password</label>
+                        <input type="password" id="modalConfirmPassword" required>
+                    </div>
+                    
+                    <button type="submit" class="modal-submit-btn">Create Account</button>
+                    
+                    <div class="modal-terms">
+                        By creating an account, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="modal-success-message" id="modalSuccessMessage">
+                <div class="modal-success-icon">✓</div>
+                <h3>Welcome to DocX Legal AI!</h3>
+                <p style="margin-top: 10px; color: #6c757d;">Your account has been created successfully.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:8000";
+        let documents = []; // Store uploaded documents
+
+        // Modal functionality
+        const modal = document.getElementById('loginModal');
+        const loginButton = document.getElementById('loginButton');
+        
+        loginButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        });
+        
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+        
+        function showModalForm(formType) {
+            // Update tab buttons
+            document.querySelectorAll('.modal-tab-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update forms
+            document.querySelectorAll('.modal-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('modal' + formType.charAt(0).toUpperCase() + formType.slice(1) + 'Form').classList.add('active');
+        }
+
+        function showForgotPassword() {
+            alert('Forgot password functionality would redirect to password reset page.');
+        }
+
+        function socialLogin(provider) {
+            alert(`${provider} login would integrate with ${provider} OAuth API.`);
+        }
+
+        // Handle form submissions
+        document.getElementById('modalLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('modalLoginEmail').value;
+            const password = document.getElementById('modalLoginPassword').value;
+            
+            if (email && password) {
+                // Simulate login process
+                setTimeout(() => {
+                    alert('Login successful! Redirecting to dashboard...');
+                    closeModal();
+                    // In real implementation, redirect to main application
+                }, 500);
+            }
+        });
+
+        document.getElementById('modalRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('modalRegisterName').value;
+            const email = document.getElementById('modalRegisterEmail').value;
+            const password = document.getElementById('modalRegisterPassword').value;
+            const confirmPassword = document.getElementById('modalConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (name && email && password) {
+                // Simulate registration process
+                setTimeout(() => {
+                    document.querySelector('.modal-form-container').style.display = 'none';
+                    document.getElementById('modalSuccessMessage').style.display = 'block';
+                    
+                    // Auto redirect after success
+                    setTimeout(() => {
+                        alert('Redirecting to main application...');
+                        closeModal();
+                    }, 2000);
+                }, 500);
+            }
+        });
+
+        // Close modal if clicked outside
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Add some interactive effects
+        document.querySelectorAll('.modal-form-group input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // File upload functionality
+        const fileInput = document.getElementById('fileInput');
+        const uploadResult = document.getElementById('uploadResult');
+        const loadingIndicator = document.querySelector('.loading');
+        
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                uploadFiles(this.files);
+            }
+        });
+        
+        function uploadFiles(files) {
+            loadingIndicator.style.display = 'block';
+            
+            // Simulate file upload and processing
+            setTimeout(() => {
+                loadingIndicator.style.display = 'none';
+                
+                // Add to documents list
+                Array.from(files).forEach(file => {
+                    const docId = 'doc_' + Date.now();
+                    documents.push({
+                        id: docId,
+                        name: file.name,
+                        type: file.type,
+                        size: file.size
+                    });
+                    
+                    // Update document selector
+                    updateDocumentSelector();
+                });
+                
+                // Show success message
+                uploadResult.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; text-align: center;">
+                        <h3>✅ Upload Successful!</h3>
+                        <p>${files.length} document(s) uploaded and ready for analysis.</p>
+                    </div>
+                `;
+                uploadResult.style.display = 'block';
+                
+                // Show document selector and hide no document message
+                document.getElementById('documentSelector').style.display = 'block';
+                document.getElementById('noDocumentMessage').style.display = 'none';
+                
+                // Add a message to the chat
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML += `
+                    <div class="message ai">
+                        <p><strong>AI Assistant:</strong> I've processed your document(s). You can now ask questions about them!</p>
+                    </div>
+                `;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 2000);
+        }
+        
+        function updateDocumentSelector() {
+            const dropdown = document.getElementById('documentDropdown');
+            dropdown.innerHTML = '<option value="">Select a document to ask about</option>';
+            
+            documents.forEach(doc => {
+                const option = document.createElement('option');
+                option.value = doc.id;
+                option.textContent = doc.name;
+                dropdown.appendChild(option);
+            });
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            const selectedDoc = document.getElementById('documentDropdown').value;
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            chatMessages.innerHTML += `
+                <div class="message user">
+                    <p><strong>You:</strong> ${message}</p>
+                </div>
+            `;
+            
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                let response = '';
+                
+                if (!selectedDoc) {
+                    response = "Please select a document from the dropdown menu to ask specific questions about it.";
+                } else {
+                    const docName = documents.find(d => d.id === selectedDoc).name;
+                    response = `Based on your document "${docName}", I can tell you that this appears to be a legal document containing standard clauses. The AI has identified key sections that might need your attention. Would you like me to explain any specific part in more detail?`;
+                }
+                
+                chatMessages.innerHTML += `
+                    <div class="message ai">
+                        <p><strong>AI Assistant:</strong> ${response}</p>
+                    </div>
+                `;
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+        
+        // Allow pressing Enter to send message
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

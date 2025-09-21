@@ -119,6 +119,66 @@ Create a `.env` file in the project root and add your configurations
 
 ---
 
+## 🐳 Docker Compose Configuration: MySQL Service with Custom Network & Volumes
+
+<img width="1918" height="918" alt="brave_screenshot_console cloud google com" src="https://github.com/user-attachments/assets/41277783-763e-4b7a-afdc-75e94fdc9723" />
+
+---
+
+
+This `docker-compose.yml` file sets up a **MySQL database container** using Docker Compose version `3.1`. It includes a custom bridge network, multiple persistent volumes, and environment variables for secure initialization. Designed for modularity and scalability, this configuration is suitable for local development, cloud deployment, or integration into larger microservices architectures.
+
+---
+
+### 🔧 Services
+
+#### `db`
+- **Image:** `mysql` (official MySQL container)
+- **Restart Policy:** `always` – ensures the container restarts automatically on failure or reboot
+- **Ports:** `3306:3306` – exposes MySQL's default port to the host
+- **Environment Variables:**
+  - `MYSQL_ROOT_PASSWORD: root` – sets the root password for MySQL
+- **Networks:**
+  - Connected to `dbnet` for isolated communication
+- **Volumes:**
+  - Mounts `dbdata` to `/var/lib/mysql` for persistent database storage
+
+---
+
+### 🌐 Networks
+
+#### `dbnet`
+- **Driver:** `bridge` – creates an isolated network for container communication
+- **IPAM Configuration:**
+  - **Subnet:** `172.28.0.0/16` – defines a custom IP range for containers in this network
+
+---
+
+### 📦 Volumes
+
+These volumes are defined for data persistence, backup strategies, and future scalability:
+
+| Volume Name | Purpose / Notes |
+|-------------|------------------|
+| `dbdata`    | Primary volume for MySQL data (`/var/lib/mysql`) |
+| `dbstore`   | Additional local volume (reserved for future use or backup) |
+| `dbstore1`  | Additional local volume |
+| `dbstore2`  | Additional local volume |
+| `dbstore3`  | Additional local volume |
+
+All volumes use the default `local` driver, ensuring data is stored on the host machine.
+
+---
+
+### ✅ Use Case
+
+This setup is ideal for:
+- Local development environments requiring persistent MySQL storage
+- Cloud-native apps using GCP, OCI, or other platforms
+- Hackathon projects or prototypes needing quick database deployment
+- Modular systems where multiple volumes and networks support scalability
+
+---
 
 <img width="1920" height="1080" alt="Screenshot (19)" src="https://github.com/user-attachments/assets/c2d6e384-130e-49ff-b213-0f3defb1e181" />
 
@@ -352,3 +412,4 @@ Below are two clear, step-wise explanations: first the **user journey** (what a 
 * **Quality note:** AI simplification is high-quality but not legal advice—include disclaimers.
 
 ---X---
+
